@@ -1,6 +1,6 @@
 """A CPU-sized character language model with checkpoint probes."""
 
-import argparse, json
+import argparse, hashlib, json
 from pathlib import Path
 import torch
 from torch import nn
@@ -9,6 +9,10 @@ from torch.nn import functional as F
 WINDOW = 32
 WIDTH = 64
 HEADS = 4
+SEED = 42
+LAYERS = 2
+BATCH = 16
+RATE = 0.003
 
 
 class Block(nn.Module):
@@ -39,7 +43,7 @@ class GPT(nn.Module):
         self.tokens = nn.Embedding(size, WIDTH)
         self.pos = nn.Embedding(WINDOW, WIDTH)
         self.blocks = nn.Sequential(
-            Block(), Block(), nn.LayerNorm(WIDTH), nn.Linear(WIDTH, size)
+            *(Block() for _ in range(LAYERS)), nn.LayerNorm(WIDTH), nn.Linear(WIDTH, size)
         )
 
     def forward(self, ids):
@@ -78,9 +82,16 @@ def train(text, prompt, steps, out):
     valid = data[split:].unfold(0, WINDOW + 1, 1)
     valid = valid[:: max(1, len(valid) // 64)][:64]
     out.mkdir(parents=True, exist_ok=False)
-    torch.manual_seed(42)
+    config = dict(
+        corpus_sha256=hashlib.sha256(text.encode("utf8")).hexdigest(),
+        torch_version=torch.__version__, threads=torch.get_num_threads(),
+        seed=SEED, steps=steps, batch_size=BATCH, learning_rate=RATE,
+        window=WINDOW, width=WIDTH, heads=HEADS, layers=LAYERS, vocab_size=len(chars),
+    )
+    (out / "config.json").write_text(json.dumps(config, indent=2), encoding="utf8")
+    torch.manual_seed(SEED)
     model = GPT(len(chars))
-    opt = torch.optim.AdamW(model.parameters(), lr=0.003)
+    opt = torch.optim.AdamW(model.parameters(), lr=RATE)
     history = []
     for step in range(steps + 1):
         if step % max(1, steps // 5) == 0 or step == steps:
@@ -97,7 +108,7 @@ def train(text, prompt, steps, out):
             )
         if step == steps:
             break
-        batch = train_windows[torch.randint(len(train_windows), (16,))]
+        batch = train_windows[torch.randint(len(train_windows), (BATCH,))]
         opt.zero_grad()
         loss(model, batch).backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -140,7 +151,7 @@ def compare(out, prompt):
         model = GPT(len(chars))
         model.load_state_dict(ck["state"])
         print(file.name, probe(model, chars, prompt))
-    torch.manual_seed(42)
+    torch.manual_seed(SEED)
     ids = encode(chars, prompt)[None, :]
     for _ in range(120):
         probs = model(ids[:, -WINDOW:])[0, -1].softmax(-1)

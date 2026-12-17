@@ -1,6 +1,6 @@
 # AuroraGPT · Windows 11 handoff
 
-Use Git for Windows, Python 3.12 x64 with the Python launcher and PowerShell. The included experiment runs on CPU with two PyTorch threads. No GPU, external dataset, Docker or API key is needed. CI covers Linux. Windows execution still needs native verification.
+Use Git for Windows, Python 3.12 x64 with the Python launcher and PowerShell. The included experiment runs on CPU with two PyTorch threads. No GPU, external dataset, Docker or API key is needed. CI covers Linux. Training and comparison were verified on Windows with Python 3.12.7 and PyTorch 2.6.0+cpu.
 
 ## Reproduce the example
 

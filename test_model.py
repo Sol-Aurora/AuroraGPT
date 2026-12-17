@@ -20,3 +20,10 @@ class Tests(unittest.TestCase):
             compare(out, "a")
             self.assertEqual(len(list(out.glob("*.pt"))), 3)
             self.assertTrue((out / "loss.svg").exists())
+            config = json.loads((out / "config.json").read_text())
+            self.assertEqual(config["corpus_sha256"], hashlib.sha256(b"abcd" * 100).hexdigest())
+            self.assertEqual(config["torch_version"], torch.__version__)
+            self.assertEqual(config["steps"], 2)
+            repeat = Path(d) / "repeat"
+            train("abcd" * 100, "a", 2, repeat)
+            self.assertEqual((out / "metrics.json").read_bytes(), (repeat / "metrics.json").read_bytes())
