@@ -1,5 +1,7 @@
 # AuroraGPT
 
+[Windows setup and project handoff](HANDOFF.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
 How does a Transformer learn to complete a sentence? Follow a fixed prompt through six checkpoints, then sample from the last one.
 
 ![Validation loss over 200 updates](loss.svg)
