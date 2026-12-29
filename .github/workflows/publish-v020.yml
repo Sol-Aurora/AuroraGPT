@@ -1,0 +1,32 @@
+name: Publish AuroraGPT v0.2.0
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v020.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'Sol-Aurora/AuroraGPT' && github.event.before == 'b26e5e0c72476f4c5c5e42e358f1528d27b776ba'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Publish verified source and check the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Sol-Aurora/AuroraGPT
+          TARGET: b26e5e0c72476f4c5c5e42e358f1528d27b776ba
+        run: |
+          gh release create v0.2.0 --target "$TARGET" --title "AuroraGPT v0.2.0 — Reproducible CPU Training and Evaluation" --notes-file - <<'NOTES'
+          A small PyTorch Transformer for studying next-character prediction on CPU.
+
+          - Compare 200 continuous updates with a restart at 100. Final parameters and next-character probabilities matched exactly in the reference run.
+          - Score each held-out target once against smoothed unigram and bigram baselines. The three-seed study illustrates overfitting on synthetic text.
+          - Reproduce the figures with Python 3.12 and CPU PyTorch 2.6.0 using `python experiment.py run/study`.
+
+          This source release includes the synthetic documents, tests and reference results. Train locally to produce weights. Older checkpoints remain readable for inference only.
+
+          [Setup and results](https://github.com/Sol-Aurora/AuroraGPT/tree/v0.2.0#readme) · [Linux verification](https://github.com/Sol-Aurora/AuroraGPT/actions/runs/52516821608)
+          NOTES
+          test "$(gh api repos/$GH_REPO/git/ref/tags/v0.2.0 --jq .object.sha)" = "$TARGET"
+          gh release view v0.2.0 --json isDraft,isPrerelease,url
