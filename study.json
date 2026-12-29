@@ -1,0 +1,639 @@
+{
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.7",
+  "runs": {
+    "full": {
+      "config": {
+        "corpus_sha256": "501d48e956243d6ccadf62b6f6ff3481054c0f9914747221e5dcdd260b1fbf22",
+        "validation_sha256": "a27908037c210690292d3b6cfa7d8665399c1722a425f1c9824f7359b93d1b0e",
+        "prompt": "The sky ",
+        "format_version": 2,
+        "clip": 1.0,
+        "torch_version": "2.6.0+cpu",
+        "threads": 2,
+        "seed": 42,
+        "steps": 200,
+        "batch_size": 16,
+        "learning_rate": 0.003,
+        "window": 32,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "vocab_size": 28,
+        "fingerprint": "d5d77ed2fa58bb4ac56b351f8a7026c3dfbd315ecbc55a50d0685b0456844552",
+        "resumed_from": null
+      },
+      "metrics": {
+        "prompt": "The sky ",
+        "history": [
+          {
+            "step": 0,
+            "training": 3.467286479825804,
+            "validation": 3.438931327484642,
+            "predictions": {
+              "i": 0.09045,
+              "u": 0.06897,
+              "p": 0.06477,
+              "a": 0.04843,
+              "<unk>": 0.04691
+            }
+          },
+          {
+            "step": 40,
+            "training": 1.3643091009918755,
+            "validation": 1.6605298793465522,
+            "predictions": {
+              "i": 0.32144,
+              "t": 0.25806,
+              "a": 0.20942,
+              "b": 0.0525,
+              "l": 0.02253
+            }
+          },
+          {
+            "step": 80,
+            "training": 0.6570911084406474,
+            "validation": 1.4119797264182916,
+            "predictions": {
+              "i": 0.91453,
+              "o": 0.02794,
+              "a": 0.02668,
+              "e": 0.00634,
+              " ": 0.00383
+            }
+          },
+          {
+            "step": 120,
+            "training": 0.333809147043341,
+            "validation": 1.4400489582177485,
+            "predictions": {
+              "i": 0.96629,
+              "k": 0.00848,
+              "m": 0.00825,
+              "o": 0.00571,
+              "d": 0.00398
+            }
+          },
+          {
+            "step": 160,
+            "training": 0.2357186617935903,
+            "validation": 1.3651897495760579,
+            "predictions": {
+              "i": 0.97633,
+              "m": 0.01273,
+              "o": 0.00406,
+              "a": 0.00147,
+              "b": 0.00111
+            }
+          },
+          {
+            "step": 200,
+            "training": 0.2074619691400133,
+            "validation": 1.4859283147496658,
+            "predictions": {
+              "i": 0.99418,
+              "m": 0.00207,
+              "o": 0.00066,
+              "p": 0.00061,
+              "d": 0.00048
+            }
+          }
+        ],
+        "unigram_nats": 2.923478046752381,
+        "unknown_targets": 0,
+        "targets": 239,
+        "nats": {
+          "unigram": 2.923478046752381,
+          "bigram": 2.0002199892113763,
+          "transformer": 1.4859283147496658
+        },
+        "perplexity": {
+          "unigram": 18.60588719971823,
+          "bigram": 7.390681790365401,
+          "transformer": 4.4190657932178805
+        }
+      },
+      "runtime": {
+        "seconds": 2.5017151000029116,
+        "tokens_per_second": 40931.919066196155,
+        "peak_working_set_bytes": 263122944
+      },
+      "wall_seconds": 9.320766700002423
+    },
+    "first": {
+      "config": {
+        "corpus_sha256": "501d48e956243d6ccadf62b6f6ff3481054c0f9914747221e5dcdd260b1fbf22",
+        "validation_sha256": "a27908037c210690292d3b6cfa7d8665399c1722a425f1c9824f7359b93d1b0e",
+        "prompt": "The sky ",
+        "format_version": 2,
+        "clip": 1.0,
+        "torch_version": "2.6.0+cpu",
+        "threads": 2,
+        "seed": 42,
+        "steps": 100,
+        "batch_size": 16,
+        "learning_rate": 0.003,
+        "window": 32,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "vocab_size": 28,
+        "fingerprint": "d5d77ed2fa58bb4ac56b351f8a7026c3dfbd315ecbc55a50d0685b0456844552",
+        "resumed_from": null
+      },
+      "metrics": {
+        "prompt": "The sky ",
+        "history": [
+          {
+            "step": 0,
+            "training": 3.467286479825804,
+            "validation": 3.438931327484642,
+            "predictions": {
+              "i": 0.09045,
+              "u": 0.06897,
+              "p": 0.06477,
+              "a": 0.04843,
+              "<unk>": 0.04691
+            }
+          },
+          {
+            "step": 20,
+            "training": 1.7586259926564596,
+            "validation": 1.963849375437493,
+            "predictions": {
+              "t": 0.28868,
+              "s": 0.12811,
+              "i": 0.09042,
+              "a": 0.08047,
+              "b": 0.06872
+            }
+          },
+          {
+            "step": 40,
+            "training": 1.3643091009918755,
+            "validation": 1.6605298793465522,
+            "predictions": {
+              "i": 0.32144,
+              "t": 0.25806,
+              "a": 0.20942,
+              "b": 0.0525,
+              "l": 0.02253
+            }
+          },
+          {
+            "step": 60,
+            "training": 0.9953359890266283,
+            "validation": 1.5198758207105691,
+            "predictions": {
+              "t": 0.40552,
+              "i": 0.31386,
+              "a": 0.1306,
+              "l": 0.03438,
+              "b": 0.02535
+            }
+          },
+          {
+            "step": 80,
+            "training": 0.6570911084406474,
+            "validation": 1.4119797264182916,
+            "predictions": {
+              "i": 0.91453,
+              "o": 0.02794,
+              "a": 0.02668,
+              "e": 0.00634,
+              " ": 0.00383
+            }
+          },
+          {
+            "step": 100,
+            "training": 0.45758369688451644,
+            "validation": 1.398332323239937,
+            "predictions": {
+              "i": 0.94948,
+              "d": 0.01146,
+              "a": 0.00889,
+              "b": 0.00841,
+              "m": 0.00521
+            }
+          }
+        ],
+        "unigram_nats": 2.923478046752381,
+        "unknown_targets": 0,
+        "targets": 239,
+        "nats": {
+          "unigram": 2.923478046752381,
+          "bigram": 2.0002199892113763,
+          "transformer": 1.398332323239937
+        },
+        "perplexity": {
+          "unigram": 18.60588719971823,
+          "bigram": 7.390681790365401,
+          "transformer": 4.04844284002029
+        }
+      },
+      "runtime": {
+        "seconds": 1.2938642000008258,
+        "tokens_per_second": 39571.386239736225,
+        "peak_working_set_bytes": 263094272
+      },
+      "wall_seconds": 7.315605799998593
+    },
+    "restart": {
+      "config": {
+        "corpus_sha256": "501d48e956243d6ccadf62b6f6ff3481054c0f9914747221e5dcdd260b1fbf22",
+        "validation_sha256": "a27908037c210690292d3b6cfa7d8665399c1722a425f1c9824f7359b93d1b0e",
+        "prompt": "The sky ",
+        "format_version": 2,
+        "clip": 1.0,
+        "torch_version": "2.6.0+cpu",
+        "threads": 2,
+        "seed": 42,
+        "steps": 200,
+        "batch_size": 16,
+        "learning_rate": 0.003,
+        "window": 32,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "vocab_size": 28,
+        "fingerprint": "d5d77ed2fa58bb4ac56b351f8a7026c3dfbd315ecbc55a50d0685b0456844552",
+        "resumed_from": 100
+      },
+      "metrics": {
+        "prompt": "The sky ",
+        "history": [
+          {
+            "step": 0,
+            "training": 3.467286479825804,
+            "validation": 3.438931327484642,
+            "predictions": {
+              "i": 0.09045,
+              "u": 0.06897,
+              "p": 0.06477,
+              "a": 0.04843,
+              "<unk>": 0.04691
+            }
+          },
+          {
+            "step": 20,
+            "training": 1.7586259926564596,
+            "validation": 1.963849375437493,
+            "predictions": {
+              "t": 0.28868,
+              "s": 0.12811,
+              "i": 0.09042,
+              "a": 0.08047,
+              "b": 0.06872
+            }
+          },
+          {
+            "step": 40,
+            "training": 1.3643091009918755,
+            "validation": 1.6605298793465522,
+            "predictions": {
+              "i": 0.32144,
+              "t": 0.25806,
+              "a": 0.20942,
+              "b": 0.0525,
+              "l": 0.02253
+            }
+          },
+          {
+            "step": 60,
+            "training": 0.9953359890266283,
+            "validation": 1.5198758207105691,
+            "predictions": {
+              "t": 0.40552,
+              "i": 0.31386,
+              "a": 0.1306,
+              "l": 0.03438,
+              "b": 0.02535
+            }
+          },
+          {
+            "step": 80,
+            "training": 0.6570911084406474,
+            "validation": 1.4119797264182916,
+            "predictions": {
+              "i": 0.91453,
+              "o": 0.02794,
+              "a": 0.02668,
+              "e": 0.00634,
+              " ": 0.00383
+            }
+          },
+          {
+            "step": 100,
+            "training": 0.45758369688451644,
+            "validation": 1.398332323239937,
+            "predictions": {
+              "i": 0.94948,
+              "d": 0.01146,
+              "a": 0.00889,
+              "b": 0.00841,
+              "m": 0.00521
+            }
+          },
+          {
+            "step": 120,
+            "training": 0.333809147043341,
+            "validation": 1.4400489582177485,
+            "predictions": {
+              "i": 0.96629,
+              "k": 0.00848,
+              "m": 0.00825,
+              "o": 0.00571,
+              "d": 0.00398
+            }
+          },
+          {
+            "step": 160,
+            "training": 0.2357186617935903,
+            "validation": 1.3651897495760579,
+            "predictions": {
+              "i": 0.97633,
+              "m": 0.01273,
+              "o": 0.00406,
+              "a": 0.00147,
+              "b": 0.00111
+            }
+          },
+          {
+            "step": 200,
+            "training": 0.2074619691400133,
+            "validation": 1.4859283147496658,
+            "predictions": {
+              "i": 0.99418,
+              "m": 0.00207,
+              "o": 0.00066,
+              "p": 0.00061,
+              "d": 0.00048
+            }
+          }
+        ],
+        "unigram_nats": 2.923478046752381,
+        "unknown_targets": 0,
+        "targets": 239,
+        "nats": {
+          "unigram": 2.923478046752381,
+          "bigram": 2.0002199892113763,
+          "transformer": 1.4859283147496658
+        },
+        "perplexity": {
+          "unigram": 18.60588719971823,
+          "bigram": 7.390681790365401,
+          "transformer": 4.4190657932178805
+        }
+      },
+      "runtime": {
+        "seconds": 1.5355142000007618,
+        "tokens_per_second": 33343.879203445074,
+        "peak_working_set_bytes": 263331840
+      },
+      "wall_seconds": 7.482787700002518
+    },
+    "seed7": {
+      "config": {
+        "corpus_sha256": "501d48e956243d6ccadf62b6f6ff3481054c0f9914747221e5dcdd260b1fbf22",
+        "validation_sha256": "a27908037c210690292d3b6cfa7d8665399c1722a425f1c9824f7359b93d1b0e",
+        "prompt": "The sky ",
+        "format_version": 2,
+        "clip": 1.0,
+        "torch_version": "2.6.0+cpu",
+        "threads": 2,
+        "seed": 7,
+        "steps": 200,
+        "batch_size": 16,
+        "learning_rate": 0.003,
+        "window": 32,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "vocab_size": 28,
+        "fingerprint": "796918401ed7ffed414d6ab0e2eef3d8f872c08aeeb48909e782aa5d3502c2c1",
+        "resumed_from": null
+      },
+      "metrics": {
+        "prompt": "The sky ",
+        "history": [
+          {
+            "step": 0,
+            "training": 3.450721867126826,
+            "validation": 3.451946831148539,
+            "predictions": {
+              "i": 0.10664,
+              "w": 0.08279,
+              "g": 0.078,
+              "A": 0.06673,
+              "e": 0.05366
+            }
+          },
+          {
+            "step": 40,
+            "training": 1.3613306707179054,
+            "validation": 1.6487729793811943,
+            "predictions": {
+              "a": 0.23736,
+              "i": 0.20713,
+              "s": 0.19427,
+              "w": 0.06951,
+              "A": 0.06856
+            }
+          },
+          {
+            "step": 80,
+            "training": 0.6040191849307901,
+            "validation": 1.4012438385556432,
+            "predictions": {
+              "i": 0.92002,
+              "a": 0.06707,
+              "d": 0.0021,
+              "b": 0.00156,
+              ".": 0.00147
+            }
+          },
+          {
+            "step": 120,
+            "training": 0.29672804227947486,
+            "validation": 1.4437070713382385,
+            "predictions": {
+              "i": 0.98619,
+              "a": 0.00426,
+              ".": 0.00249,
+              "o": 0.00241,
+              "b": 0.00101
+            }
+          },
+          {
+            "step": 160,
+            "training": 0.23489062680295233,
+            "validation": 1.4547399114115966,
+            "predictions": {
+              "i": 0.9912,
+              "a": 0.00422,
+              "b": 0.00157,
+              ".": 0.0008,
+              "o": 0.00065
+            }
+          },
+          {
+            "step": 200,
+            "training": 0.20585173315550448,
+            "validation": 1.480819527948252,
+            "predictions": {
+              "i": 0.99297,
+              "b": 0.00265,
+              "o": 0.00093,
+              "a": 0.00059,
+              "h": 0.0005
+            }
+          }
+        ],
+        "unigram_nats": 2.923478046752381,
+        "unknown_targets": 0,
+        "targets": 239,
+        "nats": {
+          "unigram": 2.923478046752381,
+          "bigram": 2.0002199892113763,
+          "transformer": 1.480819527948252
+        },
+        "perplexity": {
+          "unigram": 18.60588719971823,
+          "bigram": 7.390681790365401,
+          "transformer": 4.3965472982908915
+        }
+      },
+      "runtime": {
+        "seconds": 2.4120732999981556,
+        "tokens_per_second": 42453.10455535423,
+        "peak_working_set_bytes": 262897664
+      },
+      "wall_seconds": 8.401772600002005
+    },
+    "seed19": {
+      "config": {
+        "corpus_sha256": "501d48e956243d6ccadf62b6f6ff3481054c0f9914747221e5dcdd260b1fbf22",
+        "validation_sha256": "a27908037c210690292d3b6cfa7d8665399c1722a425f1c9824f7359b93d1b0e",
+        "prompt": "The sky ",
+        "format_version": 2,
+        "clip": 1.0,
+        "torch_version": "2.6.0+cpu",
+        "threads": 2,
+        "seed": 19,
+        "steps": 200,
+        "batch_size": 16,
+        "learning_rate": 0.003,
+        "window": 32,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "vocab_size": 28,
+        "fingerprint": "d2d643cc0f519312629216039357879b016bcde27c5266070583875eeb2fe1b1",
+        "resumed_from": null
+      },
+      "metrics": {
+        "prompt": "The sky ",
+        "history": [
+          {
+            "step": 0,
+            "training": 3.4679571721680773,
+            "validation": 3.491967802765978,
+            "predictions": {
+              "<unk>": 0.12174,
+              "d": 0.09528,
+              "v": 0.07865,
+              "k": 0.06436,
+              "p": 0.06385
+            }
+          },
+          {
+            "step": 40,
+            "training": 1.3314150231829762,
+            "validation": 1.622356606327839,
+            "predictions": {
+              "a": 0.48092,
+              "i": 0.15488,
+              "t": 0.05748,
+              "b": 0.04585,
+              "l": 0.04362
+            }
+          },
+          {
+            "step": 80,
+            "training": 0.6464328526039801,
+            "validation": 1.3948011946977432,
+            "predictions": {
+              "i": 0.7659,
+              "k": 0.06031,
+              "p": 0.03564,
+              "a": 0.032,
+              "e": 0.02428
+            }
+          },
+          {
+            "step": 120,
+            "training": 0.3277603117671944,
+            "validation": 1.3360299461805671,
+            "predictions": {
+              "i": 0.95864,
+              "k": 0.01263,
+              "a": 0.00968,
+              "p": 0.00516,
+              "b": 0.00252
+            }
+          },
+          {
+            "step": 160,
+            "training": 0.21072890363501373,
+            "validation": 1.3617450136021092,
+            "predictions": {
+              "i": 0.95996,
+              "k": 0.00957,
+              "p": 0.00638,
+              ".": 0.00455,
+              "T": 0.00272
+            }
+          },
+          {
+            "step": 200,
+            "training": 0.2057511717257415,
+            "validation": 1.4391774805145783,
+            "predictions": {
+              "i": 0.9968,
+              "a": 0.00065,
+              "m": 0.00065,
+              "k": 0.00023,
+              "p": 0.0002
+            }
+          }
+        ],
+        "unigram_nats": 2.923478046752381,
+        "unknown_targets": 0,
+        "targets": 239,
+        "nats": {
+          "unigram": 2.923478046752381,
+          "bigram": 2.0002199892113763,
+          "transformer": 1.4391774805145783
+        },
+        "perplexity": {
+          "unigram": 18.60588719971823,
+          "bigram": 7.390681790365401,
+          "transformer": 4.217225639784865
+        }
+      },
+      "runtime": {
+        "seconds": 2.839882399999624,
+        "tokens_per_second": 36057.83112709652,
+        "peak_working_set_bytes": 263139328
+      },
+      "wall_seconds": 11.193655700000818
+    }
+  },
+  "replay_nats": {
+    "unigram": 2.875424357364272,
+    "bigram": 1.803449251732199,
+    "transformer": 0.20541582035220318
+  },
+  "max_parameter_delta": 0.0,
+  "max_probability_delta": 0.0
+}

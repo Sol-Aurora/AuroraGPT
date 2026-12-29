@@ -1,33 +1,28 @@
-# AuroraGPT · Windows 11 handoff
+# CPU command guide
 
-Use Git for Windows, Python 3.12 x64 with the Python launcher and PowerShell. The included experiment runs on CPU with two PyTorch threads. No GPU, external dataset, Docker or API key is needed. CI covers Linux. Training and comparison were verified on Windows with Python 3.12.7 and PyTorch 2.6.0+cpu.
+Use the [README setup](README.md#reproduce-on-cpu) from a local checkout. If activation is unavailable, replace python with .\.venv\Scripts\python.exe. No model downloads or credentials are required.
 
-## Reproduce the example
+## Manual restart
 
-Start in a writable parent directory. Skip cloning if already checked out.
-
-```powershell
-git clone https://github.com/Sol-Aurora/AuroraGPT.git
-Set-Location AuroraGPT
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe -m unittest
-.\.venv\Scripts\python.exe aurora.py train
-.\.venv\Scripts\python.exe aurora.py compare --prompt "The sky "
-Invoke-Item .\run\loss.svg
+```sh
+python aurora.py train --validation held.txt --steps 100 --out run/first
+python aurora.py train --validation held.txt --steps 200 --resume run/first/000100.pt --out run/continued
+python aurora.py compare --out run/continued --prompt "The sky "
 ```
 
-Keep the trailing space in the prompt. Expect six checkpoints from step 0 to 200, metrics.json and loss.svg under run. Compare prints probabilities and a sample from the final model. The tracked root chart and metrics are reference artifacts. See [experiment design](ARCHITECTURE.md) for interpretation.
+Steps is the total. Reuse the seed, prompt, documents, code and environment. Each output directory must be new. Metrics and loss.svg inherit prior probes. Compare reads only checkpoints physically present in its folder. Keep the first folder for early weights. Only load trusted local files. Pre-v2 checkpoints support inference only.
 
-## Resume work on another computer
+## Single-file demo
 
-Clone the code and recreate the environment. To inspect a previous experiment, privately copy its entire run directory and run compare with `--out` pointing at that directory. Only open trusted checkpoints. Training cannot resume optimizer state. To start a second experiment, choose a fresh output path for both commands.
-
-```powershell
-.\.venv\Scripts\python.exe aurora.py train --steps 40 --out run/smoke
-.\.venv\Scripts\python.exe aurora.py compare --out run/smoke --prompt "The sky "
+```sh
+python aurora.py train --out run/demo
+python aurora.py compare --out run/demo --prompt "The sky "
 ```
 
-A missing directory is created automatically. Existing output directories are protected. If encoding fails, use a nonempty prompt made entirely of corpus characters.
+This uses the first 90% of sky.txt for training. The suffix shares the same templates. Use --corpus and --validation with distinct UTF-8 documents for a more informative comparison. Prompts must contain only training characters. Supply --seed during training to change initialization and sampling.
 
-See [priorities](ROADMAP.md), [history](CHANGELOG.md), [developer setup](CONTRIBUTING.md) and [agent instructions](AGENTS.md).
+## Reference artifacts
+
+The original [metrics](metrics.json) and [chart](loss.svg) preserve the historical whole-file vocabulary and overlapping-window evaluation. The earlier local step-80 restart agreed exactly under that protocol. Do not compare those losses directly with v2. The new [study](study.json) and [figure](study.svg) use separate documents. To redraw a study run `python chart.py run/study/results.json`.
+
+See [methods](ARCHITECTURE.md) and [contributor checks](CONTRIBUTING.md).

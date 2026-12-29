@@ -1,13 +1,19 @@
 # Experiment design
 
-aurora.py builds a sorted character vocabulary from the entire UTF-8 corpus. Training takes the first 90% of characters. Validation uses up to 64 fixed windows from the suffix. Windows span 33 characters, giving 32 inputs and their shifted targets.
+## Training
 
-Token and position embeddings feed two pre-normalized residual blocks of width 64. Each block uses four causal attention heads and a GELU feed-forward layer. A final normalization and linear projection produce character logits.
+Read UTF-8 with universal newlines. Fit a sorted alphabet on training text only and reserve one extra ID for unseen characters. In single-file mode split before fitting. For explicit validation use the entire training file. Identical documents are rejected. Check near duplicates and licensing yourself before using another corpus.
 
-AdamW uses a learning rate of 0.003, batches of 16 and gradient clipping at 1. Seed 42 controls training and sampling. Each probe records validation cross-entropy in nats and five next-character probabilities. Compare reloads weights and vocabulary and samples 120 characters using a sliding context.
+Sample 16 starts uniformly with replacement from all 33-character windows. Inputs are positions 0–31 and targets are 1–32. The attention mask allows each position to see itself and its past. A width-64 embedding plus learned positions feeds two pre-LayerNorm blocks with four 16-dimensional heads, residual connections and a 256-unit GELU hidden layer. Final normalization and projection give logits. Minimize mean cross-entropy with AdamW (learning rate 0.003, PyTorch defaults otherwise), clipping the global gradient norm to 1.
 
-The reference run dropped from 3.4251 to 0.2129 nats. Repeated phrases in sky.txt make this task easy. The full vocabulary includes validation characters and overlapping validation windows are correlated. Use separate documents and training-only vocabulary for future generalization claims.
+## Measurement
 
-## Reproducing a CPU run
+Training and validation scores are post-update document passes, independent of sampled batch losses. For each document skip the first character as a target. Predict positions 1–32, then 33–64 and so on, including the short final block. Start each block with the previous character and reset learned positions. Weight each block mean by its number of targets. This trades some available context for simple accounting. The final character of one block is the first input of the next.
 
-Each new run writes config.json before training. Its SHA-256 digest covers the UTF-8 encoding of the text after universal newline conversion. Compare configurations and prompts before comparing metrics. Two Windows runs on Python 3.12.7 and PyTorch 2.6.0+cpu with two threads, seed 42, sky.txt, the default prompt and 200 steps produced identical metrics.json files. For the same environment expect exact agreement at the reported precision (four decimals for loss and five for probabilities). Investigate differences across builds separately. Identical rounded metrics do not guarantee identical weights.
+Unigram counts all training characters. Bigram counts adjacent pairs within training text and normalizes each row by the number of outgoing pairs. Both add one per vocabulary entry. All models score the same encoded targets, including unknowns. Perplexity is exp(mean negative log likelihood in nats). Unknown symbols collapse to one class, so report their count. The bundled held-out file has zero unknowns and no complete line in common with training. Both texts are original synthetic project examples.
+
+## State and timing
+
+The CPU torch RNG drives initialization and batch indices. There is no shuffled iterator or batch cursor. Comparison uses a separate saved generator and a sliding 32-character context. Probes consume no random draws. Each checkpoint is written to a temporary file then renamed. The signature covers normalized text hashes, prompt, seed, format, dimensions, optimization settings, torch version and thread count. The target step is excluded so a run can be extended. Archive checks and configuration hashes do not establish provenance. Use trusted files and matching code. Exact agreement across builds is unverified.
+
+The study compares common probes, final parameters, AdamW tensors, RNG states and unrounded softmax probabilities. Probe dictionaries store only five rounded probabilities. Runtime measures the update loop including evaluation and checkpoint writes. Throughput counts 512 training targets per update. Windows peak working set includes the interpreter and PyTorch through the final checkpoint. Parent timings include child startup and shutdown, excluding the later verification pass. The split run performs additional probes and starts Python twice.
